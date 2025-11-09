@@ -1,0 +1,33 @@
+# FRP 服务端配置文件模板
+# 适用场景：独立使用 FRP，不依赖 Caddy
+
+# 客户端连接端口
+bindPort = 7000
+
+# 认证配置
+auth.method = "token"
+auth.token = "your_secure_token_here"  # 请修改为强密码
+
+# HTTP 虚拟主机端口（用于 HTTP 穿透）
+vhostHTTPPort = 80
+
+# HTTPS 虚拟主机端口（用于 HTTPS 穿透）
+vhostHTTPSPort = 443
+
+# 日志配置
+log.to = "/var/log/frp/frps.log"
+log.level = "info"
+log.maxDays = 7
+
+# 管理仪表板（可选）
+# 取消注释以启用
+# webServer.addr = "0.0.0.0"
+# webServer.port = 7500
+# webServer.user = "admin"
+# webServer.password = "admin_password"
+
+# 连接池配置（可选）
+# transport.maxPoolCount = 5
+
+# 心跳配置（可选）
+# transport.heartbeatTimeout = 90

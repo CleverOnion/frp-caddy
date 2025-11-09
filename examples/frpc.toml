@@ -1,0 +1,78 @@
+# FRP 客户端配置文件模板
+
+# 服务端连接配置
+serverAddr = "your.vps.ip"  # 修改为你的 VPS IP 或域名
+serverPort = 7000
+
+# 认证配置
+auth.method = "token"
+auth.token = "your_secure_token_here"  # 与服务端保持一致
+
+# 日志配置
+log.to = "/var/log/frp/frpc.log"
+log.level = "info"
+log.maxDays = 7
+
+# ========================================
+# 代理配置示例
+# ========================================
+
+# 示例 1: HTTP 代理（带自定义域名）
+[[proxies]]
+name = "web-http"
+type = "http"
+localIP = "127.0.0.1"
+localPort = 8080
+customDomains = ["app.yourdomain.com"]
+
+# 示例 2: HTTPS 代理（带自定义域名）
+# [[proxies]]
+# name = "web-https"
+# type = "https"
+# localIP = "127.0.0.1"
+# localPort = 443
+# customDomains = ["secure.yourdomain.com"]
+
+# 示例 3: TCP 代理（SSH 穿透）
+# [[proxies]]
+# name = "ssh"
+# type = "tcp"
+# localIP = "127.0.0.1"
+# localPort = 22
+# remotePort = 6000
+
+# 示例 4: 多个 HTTP 服务
+# [[proxies]]
+# name = "web-app1"
+# type = "http"
+# localIP = "127.0.0.1"
+# localPort = 3000
+# customDomains = ["app1.yourdomain.com"]
+#
+# [[proxies]]
+# name = "web-app2"
+# type = "http"
+# localIP = "127.0.0.1"
+# localPort = 3001
+# customDomains = ["app2.yourdomain.com"]
+
+# 示例 5: 数据库穿透（MySQL）
+# [[proxies]]
+# name = "mysql"
+# type = "tcp"
+# localIP = "127.0.0.1"
+# localPort = 3306
+# remotePort = 6001
+
+# 示例 6: 带健康检查的 HTTP 代理
+# [[proxies]]
+# name = "web-with-health"
+# type = "http"
+# localIP = "127.0.0.1"
+# localPort = 8080
+# customDomains = ["health.yourdomain.com"]
+# healthCheck.type = "http"
+# healthCheck.path = "/health"
+# healthCheck.intervalSeconds = 10
+# healthCheck.maxFailed = 3
+# healthCheck.timeoutSeconds = 3

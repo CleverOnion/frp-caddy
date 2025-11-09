@@ -1,0 +1,127 @@
+# Caddy 配置文件模板（FRP 集成模式）
+
+# 全局配置
+{
+    # Let's Encrypt 邮箱（可选，用于证书到期提醒）
+    email your-email@example.com
+    
+    # 自动 HTTPS 配置
+    # Caddy 会自动获取和续期 Let's Encrypt 证书
+}
+
+# ========================================
+# 单域名配置示例
+# ========================================
+
+app.yourdomain.com {
+    # 反向代理到 FRP 的 vhostHTTPPort
+    reverse_proxy localhost:8080 {
+        # 保持原始 Host 头
+        header_up Host {host}
+        
+        # 传递真实客户端信息
+        header_up X-Real-IP {remote_host}
+        header_up X-Forwarded-For {remote_host}
+        header_up X-Forwarded-Proto {scheme}
+    }
+    
+    # 日志
+    log {
+        output file /var/log/caddy/app.log
+        format console
+    }
+}
+
+# ========================================
+# 多域名配置示例
+# ========================================
+
+# api.yourdomain.com {
+#     reverse_proxy localhost:8080 {
+#         header_up Host {host}
+#         header_up X-Real-IP {remote_host}
+#         header_up X-Forwarded-For {remote_host}
+#         header_up X-Forwarded-Proto {scheme}
+#     }
+#     
+#     log {
+#         output file /var/log/caddy/api.log
+#     }
+# }
+
+# admin.yourdomain.com {
+#     reverse_proxy localhost:8080 {
+#         header_up Host {host}
+#         header_up X-Real-IP {remote_host}
+#         header_up X-Forwarded-For {remote_host}
+#         header_up X-Forwarded-Proto {scheme}
+#     }
+#     
+#     log {
+#         output file /var/log/caddy/admin.log
+#     }
+# }
+
+# ========================================
+# 带 IP 白名单的配置示例
+# ========================================
+
+# secure.yourdomain.com {
+#     # IP 白名单
+#     @allowed {
+#         remote_ip 1.2.3.4 5.6.7.8
+#     }
+#     
+#     handle @allowed {
+#         reverse_proxy localhost:8080 {
+#             header_up Host {host}
+#             header_up X-Real-IP {remote_host}
+#             header_up X-Forwarded-For {remote_host}
+#             header_up X-Forwarded-Proto {scheme}
+#         }
+#     }
+#     
+#     handle {
+#         respond "Access Denied" 403
+#     }
+# }
+
+# ========================================
+# 带基本认证的配置示例
+# ========================================
+
+# private.yourdomain.com {
+#     # 基本认证
+#     basicauth {
+#         # 用户名: admin, 密码: password
+#         # 使用 caddy hash-password 生成密码哈希
+#         admin $2a$14$Zkx19XLiW6VYouLHR5NmfOFU0z2GTNmpkT/5qqR7hx7wHAiakYCcK
+#     }
+#     
+#     reverse_proxy localhost:8080 {
+#         header_up Host {host}
+#         header_up X-Real-IP {remote_host}
+#         header_up X-Forwarded-For {remote_host}
+#         header_up X-Forwarded-Proto {scheme}
+#     }
+# }
+
+# ========================================
+# 带 CORS 的配置示例
+# ========================================
+
+# cors.yourdomain.com {
+#     # CORS 配置
+#     header {
+#         Access-Control-Allow-Origin *
+#         Access-Control-Allow-Methods "GET, POST, PUT, DELETE, OPTIONS"
+#         Access-Control-Allow-Headers "Content-Type, Authorization"
+#     }
+#     
+#     reverse_proxy localhost:8080 {
+#         header_up Host {host}
+#         header_up X-Real-IP {remote_host}
+#         header_up X-Forwarded-For {remote_host}
+#         header_up X-Forwarded-Proto {scheme}
+#     }
+# }
